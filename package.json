@@ -1,0 +1,44 @@
+{
+  "name": "shuddhi",
+  "version": "1.0.0",
+  "description": "Self-Hostable AI Content Moderation Engine",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "dev": "tsup --watch --onSuccess \"node dist/index.js\"",
+    "build": "tsup",
+    "start": "node dist/index.js",
+    "lint": "biome lint src",
+    "format": "biome format --write src",
+    "check": "biome check --write src",
+    "test": "NODE_ENV=test node --import tsx --test tests/**/*.test.ts",
+    "test:watch": "NODE_ENV=test node --import tsx --test --watch tests/**/*.test.ts"
+  },
+  "keywords": [
+    "moderation",
+    "content-safety",
+    "profanity-filter",
+    "toxicity-detector",
+    "spam-filter",
+    "pii-detector",
+    "hono",
+    "self-hostable"
+  ],
+  "author": "Rupam Ghosh <contact@crine.in>",
+  "license": "MIT",
+  "dependencies": {
+    "@hono/node-server": "^1.12.0",
+    "@scalar/hono-api-reference": "^0.5.115",
+    "dotenv": "^16.4.5",
+    "hono": "^4.4.12"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.8.3",
+    "@types/node": "^20.14.10",
+    "tsup": "^8.1.0",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.3"
+  },
+  "type": "module"
+}

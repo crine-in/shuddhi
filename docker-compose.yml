@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  shuddhi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: crine/shuddhi:latest
+    container_name: shuddhi-app
+    ports:
+      - "${PORT:-3000}:3000"
+    env_file:
+      - .env
+    restart: unless-stopped
