@@ -7,6 +7,7 @@ import { rateLimitMiddleware } from './middleware/rateLimiter.js';
 import { registerDocsRoutes } from './routes/docs.js';
 import { registerMetaRoutes } from './routes/meta.js';
 import { registerModerateRoutes } from './routes/moderate.js';
+import { getPlaygroundHtml } from './views/playground.js';
 
 const app = new Hono();
 
@@ -33,9 +34,7 @@ app.route('/v1', v1);
 
 // Base route redirect/helper
 app.get('/', (c) => {
-  return c.text(
-    'Welcome to Shuddhi Content Moderation Engine. API Reference is available at /v1/docs',
-  );
+  return c.html(getPlaygroundHtml());
 });
 
 // Start Node.js server (only if not running tests)

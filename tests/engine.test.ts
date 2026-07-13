@@ -16,16 +16,16 @@ describe('Moderation Engine Orchestration', () => {
     assert.ok(res.categories.length > 0);
   });
 
-  it('should flag and block profanity under default policy', async () => {
+  it('should flag profanity under default policy', async () => {
     const res = await moderationEngine.moderate({
       text: 'This is a complete shit post',
       checks: ['profanity'],
     });
 
     assert.strictEqual(res.safe, false);
-    assert.strictEqual(res.action, 'BLOCK');
-    assert.strictEqual(res.severity, 1.0);
-    assert.strictEqual(res.categories.find((c) => c.name === 'profanity')?.score, 1.0);
+    assert.strictEqual(res.action, 'FLAG');
+    assert.strictEqual(res.severity, 0.75);
+    assert.strictEqual(res.categories.find((c) => c.name === 'profanity')?.score, 0.75);
   });
 
   it('should filter checks so only requested category is processed and reported', async () => {

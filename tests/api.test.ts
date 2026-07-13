@@ -113,7 +113,7 @@ describe('Shuddhi API Integration', () => {
       assert.strictEqual(data.results.length, 2);
       assert.strictEqual(data.results[0].safe, true);
       assert.strictEqual(data.results[1].safe, false);
-      assert.strictEqual(data.results[1].action, 'BLOCK');
+      assert.strictEqual(data.results[1].action, 'FLAG');
     });
   });
 });

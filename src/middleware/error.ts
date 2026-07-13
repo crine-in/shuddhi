@@ -36,8 +36,6 @@ export class ValidationError extends AppError {
  * Global Hono error handler.
  */
 export function errorHandler(err: Error, c: Context) {
-  console.error('Unhandled Exception:', err);
-
   if (err instanceof AppError) {
     return c.json(
       {
@@ -52,7 +50,8 @@ export function errorHandler(err: Error, c: Context) {
     );
   }
 
-  // Handle generic errors securely (hide internal details)
+  // Handle generic unexpected server errors securely
+  console.error('Unhandled Exception:', err);
   const isProd = process.env.NODE_ENV === 'production';
   return c.json(
     {

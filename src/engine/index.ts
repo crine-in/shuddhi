@@ -1,3 +1,4 @@
+import { config } from '../config/index.js';
 import { getLocalDetectors } from '../detectors/index.js';
 import { normalizeText } from '../normalization/index.js';
 import { evaluatePolicy } from '../policies/index.js';
@@ -55,7 +56,8 @@ export class ModerationEngine {
 
     // 4. Decide if AI Provider is required
     const runAI =
-      !hasChecksFilter || [...requestedCategories].some((cat) => AI_CATEGORIES.includes(cat));
+      (hasChecksFilter && [...requestedCategories].some((cat) => AI_CATEGORIES.includes(cat))) ||
+      (!hasChecksFilter && config.runAiByDefault);
 
     // 5. Execute local detectors in parallel
     const detectorPromises = localToRun.map((detector) =>

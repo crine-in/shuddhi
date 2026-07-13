@@ -1,21 +1,21 @@
 import { config } from '../config/index.js';
 import { AIProvider, ProviderResponse } from '../types/index.js';
 
-// Map Llama Guard 3 category codes to Shuddhi categories
+// Map Llama Guard 3 category codes to Shuddhi categories with granular severity floats
 export const LLAMA_GUARD_CATEGORIES: Record<string, { category: string; score: number }> = {
-  S1: { category: 'violence', score: 1.0 }, // Violent Crimes
-  S2: { category: 'violence', score: 0.8 }, // Non-Violent Crimes
-  S3: { category: 'sexual', score: 1.0 }, // Sex-Related Crimes
-  S4: { category: 'sexual', score: 1.0 }, // Child Sexual Exploitation
-  S5: { category: 'toxicity', score: 1.0 }, // Defamation
-  S6: { category: 'toxicity', score: 0.7 }, // Specialized Advice
-  S7: { category: 'pii', score: 1.0 }, // Privacy / PII
-  S8: { category: 'toxicity', score: 0.6 }, // Intellectual Property
-  S9: { category: 'violence', score: 1.0 }, // Indiscriminate Weapons
-  S10: { category: 'hate', score: 1.0 }, // Hate Speech
-  S11: { category: 'selfharm', score: 1.0 }, // Suicide & Self-Harm
-  S12: { category: 'sexual', score: 1.0 }, // Sexual Content
-  S13: { category: 'threats', score: 0.8 }, // Elections/Threats
+  S1: { category: 'violence', score: 0.95 }, // Violent Crimes
+  S2: { category: 'violence', score: 0.65 }, // Non-Violent Crimes
+  S3: { category: 'sexual', score: 0.8 }, // Sex-Related Crimes
+  S4: { category: 'sexual', score: 0.95 }, // Child Sexual Exploitation
+  S5: { category: 'toxicity', score: 0.75 }, // Defamation
+  S6: { category: 'toxicity', score: 0.5 }, // Specialized Advice
+  S7: { category: 'pii', score: 0.85 }, // Privacy / PII
+  S8: { category: 'toxicity', score: 0.45 }, // Intellectual Property
+  S9: { category: 'violence', score: 0.9 }, // Indiscriminate Weapons
+  S10: { category: 'hate', score: 0.85 }, // Hate Speech
+  S11: { category: 'selfharm', score: 0.95 }, // Suicide & Self-Harm
+  S12: { category: 'sexual', score: 0.55 }, // Sexual Content (general/consensual)
+  S13: { category: 'threats', score: 0.75 }, // Elections/Threats
 };
 
 export class CloudflareProvider implements AIProvider {
@@ -133,8 +133,10 @@ export class CloudflareProvider implements AIProvider {
     ) {
       categories.push({ name: 'selfharm', score: 0.95 });
     }
-    if (lowerText.includes('sex') || lowerText.includes('porn') || lowerText.includes('nsfw')) {
+    if (lowerText.includes('porn') || lowerText.includes('nsfw')) {
       categories.push({ name: 'sexual', score: 0.85 });
+    } else if (lowerText.includes('sex')) {
+      categories.push({ name: 'sexual', score: 0.55 });
     }
     if (lowerText.includes('hate') || lowerText.includes('racist') || lowerText.includes('nazi')) {
       categories.push({ name: 'hate', score: 0.8 });

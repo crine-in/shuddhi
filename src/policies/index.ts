@@ -24,7 +24,7 @@ export const POLICIES: Record<PolicyName, PolicyConfig> = {
     defaultAction: 'BLOCK',
     defaultThreshold: 0.5,
     categories: {
-      profanity: { action: 'BLOCK', threshold: 0.5 },
+      profanity: { action: 'FLAG', threshold: 0.5 },
       pii: { action: 'BLOCK', threshold: 0.5 },
       spam: { action: 'FLAG', threshold: 0.6 },
       unicode: { action: 'BLOCK', threshold: 0.5 },
